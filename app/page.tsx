@@ -11,10 +11,12 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { Footer } from "@/components/sections/footer";
 import { InstagramShowcase } from "@/components/sections/instagram-showcase";
 import { SourceBanner } from "@/components/source-banner";
+import { JsonLd } from "@/components/json-ld";
 
 export default function Home() {
   return (
     <>
+      <JsonLd />
       <SourceBanner />
       <Navbar />
       <main className="flex-1">

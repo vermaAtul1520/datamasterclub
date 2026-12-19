@@ -37,7 +37,7 @@ export const socialLinks = {
 //   - posts: paste real post/reel URLs (instagram.com/p/<id>/ or /reel/<id>/)
 export const instagramShowcase = {
   handle: "@datamasterclub",
-  followers: "6.6K+", // 6,650 as of 2026-11-16 — update as it grows
+  followers: "7.5K+", // update as it grows
   pitch:
     "Hand-written notes on SQL, Python, AWS, data engineering and agentic AI. Comment the keyword on any post and the full PDF lands in your DMs — free.",
   //   - visual: built-in topic graphic shown while the embed loads (or if it's blocked)
@@ -96,7 +96,7 @@ export const stats = [
     logoWidth: 22,
     logoHeight: 22,
   },
-  { label: "LinkedIn followers", value: "13K+" },
+  { label: "LinkedIn followers", value: "14K+" },
 ];
 
 export const valueCards = [

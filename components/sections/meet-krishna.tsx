@@ -5,9 +5,9 @@ import { krishnaBio } from "@/lib/site-config";
 
 export function MeetKrishna() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-        <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-3xl border border-border bg-card">
+    <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
+      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+        <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card">
           <Image
             src="/krishna.jpg"
             alt="Krishna Verma"
@@ -17,9 +17,6 @@ export function MeetKrishna() {
           />
         </div>
         <div className="flex flex-col gap-5">
-          <span className="w-fit rounded-full border border-border bg-card/60 px-3 py-1 font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            Meet Krishna
-          </span>
           <h2 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             {krishnaBio.name}
           </h2>

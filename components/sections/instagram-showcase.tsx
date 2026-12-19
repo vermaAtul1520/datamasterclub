@@ -12,12 +12,9 @@ export function InstagramShowcase() {
   const { handle, followers, pitch } = instagramShowcase;
 
   return (
-    <section id="instagram" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="instagram" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
       <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex max-w-2xl flex-col gap-4">
-          <span className="w-fit rounded-full border border-border bg-card/60 px-3 py-1 font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            On Instagram
-          </span>
           <h2 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             The 60-second version
           </h2>

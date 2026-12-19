@@ -1,4 +1,4 @@
-import { Card, CardContent, CardTitle, CardDescription } from "@/components/ui/card";
+import { SectionHeading } from "@/components/section-heading";
 import { socialLinks } from "@/lib/site-config";
 import { ArrowUpRight } from "lucide-react";
 import { LinkedinIcon, InstagramIcon, YoutubeIcon } from "@/components/icons/brand-icons";
@@ -27,33 +27,32 @@ const cards = [
 export function SocialLinks() {
   return (
     <section className="border-y border-border/60 bg-card/40">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <div className="mb-10 flex flex-col gap-3 text-center">
-          <h2 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Follow the content
-          </h2>
-          <p className="mx-auto max-w-2xl text-muted-foreground">
-            Tutorials and breakdowns posted regularly across these channels.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <SectionHeading
+          title="Follow the content"
+          intro="Tutorials and breakdowns, posted regularly on three channels."
+        />
+        <ul className="divide-y divide-border border-y border-border">
           {cards.map((card) => (
-            <a key={card.name} href={card.href} target="_blank" rel="noopener noreferrer">
-              <Card className="group h-full border-border bg-background ring-0 transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_0_30px_-12px_rgba(59,130,246,0.5)]">
-                <CardContent className="flex items-center gap-4 pt-2">
-                  <div className="flex size-11 items-center justify-center rounded-lg border border-border bg-card text-primary">
-                    <card.icon className="size-5" />
-                  </div>
-                  <div className="flex-1">
-                    <CardTitle>{card.name}</CardTitle>
-                    <CardDescription>{card.handle}</CardDescription>
-                  </div>
-                  <ArrowUpRight className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
-                </CardContent>
-              </Card>
-            </a>
+            <li key={card.name}>
+              <a
+                href={card.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-16 items-center gap-4 py-4 transition-colors hover:text-primary focus-visible:outline-none focus-visible:text-primary"
+              >
+                <card.icon className="size-6 shrink-0 text-muted-foreground group-hover:text-primary" />
+                <span className="font-heading text-lg font-medium text-foreground group-hover:text-primary">
+                  {card.name}
+                </span>
+                <span className="flex-1 truncate text-sm text-muted-foreground">
+                  {card.handle}
+                </span>
+                <ArrowUpRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

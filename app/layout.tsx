@@ -6,10 +6,10 @@ import "./globals.css";
 // Set NEXT_PUBLIC_SITE_URL once the real domain/Vercel URL is live so
 // OpenGraph/Twitter share images resolve to absolute URLs.
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-const title =
-  "Data Master Club — Practical Data & AI Skills, Taught by an Engineer Who Does It Daily";
+// Kept under ~60 / ~160 characters so Google doesn't truncate them in results.
+const title = "Data Master Club | Free Data Engineering & AI Notes";
 const description =
-  "Data Master Club is Krishna Verma's community for learning real-world data engineering and AI — SQL, Python, GCP & BigQuery, Kafka, Spark, Databricks, and ETL, taught by a working Data Engineer at Lowe's India.";
+  "Free SQL, Python, GCP, Kafka, Spark and Databricks PDFs from Krishna Verma, a working Data Engineer at Lowe's India. Learn real-world data & AI engineering.";
 
 // Fonts are self-hosted from @fontsource-variable packages instead of
 // next/font/google: Google's loader downloads the fonts at build time, and a
@@ -57,6 +57,14 @@ export const metadata: Metadata = {
     "data warehousing",
   ],
   authors: [{ name: "Krishna Verma" }],
+  creator: "Krishna Verma",
+  applicationName: "Data Master Club",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
     title,
     description,

@@ -1,29 +1,24 @@
-import { Badge } from "@/components/ui/badge";
+import { SectionHeading } from "@/components/section-heading";
 import { topics } from "@/lib/site-config";
 
 export function TopicsGrid() {
   return (
-    <section className="border-y border-border/60 bg-card/40">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <div className="mb-10 flex flex-col gap-3 text-center">
-          <h2 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Topics covered
-          </h2>
-          <p className="mx-auto max-w-2xl text-muted-foreground">
-            The exact stack used in production data teams today.
-          </p>
-        </div>
-        <div className="flex flex-wrap justify-center gap-3">
+    <section>
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <SectionHeading
+          title="Topics covered"
+          intro="The stack production data teams use today."
+        />
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
           {topics.map((topic) => (
-            <Badge
+            <li
               key={topic}
-              variant="outline"
-              className="h-auto rounded-full border-border bg-background px-4 py-2 font-mono text-sm font-normal text-foreground"
+              className="bg-background px-4 py-5 font-heading text-base font-medium text-foreground sm:py-6"
             >
               {topic}
-            </Badge>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
