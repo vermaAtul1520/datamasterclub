@@ -54,9 +54,9 @@ export function Footer() {
         <div className="flex flex-col items-start justify-between gap-4 border-t border-border/60 pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center">
           <p>&copy; {year} Data Master Club. All rights reserved.</p>
           <div className="flex gap-6">
-            <span className="cursor-not-allowed opacity-50">Courses</span>
-            <span className="cursor-not-allowed opacity-50">Resources</span>
-            <span className="cursor-not-allowed opacity-50">Contact</span>
+            <a href="#get-pdfs" className="transition-colors hover:text-foreground">Free PDFs</a>
+            <a href="#about" className="transition-colors hover:text-foreground">About</a>
+            <a href="#instagram" className="transition-colors hover:text-foreground">Instagram</a>
           </div>
         </div>
       </div>
