@@ -1,12 +1,14 @@
 // The site's public address, used in canonical links, the sitemap, share images
-// and the LinkedIn post. Set NEXT_PUBLIC_SITE_URL to the real domain. If it's
-// missing or still says localhost on Vercel, the project's production domain is
-// used, so Google is never sent to localhost.
+// and the LinkedIn post. datamasterclub.com redirects to the www address, so www
+// is the one Google should see. NEXT_PUBLIC_SITE_URL overrides it, but a
+// production build never uses localhost.
+const LIVE_URL = "https://www.datamasterclub.com";
+
 function resolvePublicUrl() {
   const set = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  const vercel = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL;
   const local = !set || /\/\/(localhost|127\.0\.0\.1)/.test(set);
-  return (local && vercel ? `https://${vercel}` : set || "http://localhost:3000").replace(/\/+$/, "");
+  if (local) return process.env.NODE_ENV === "production" ? LIVE_URL : set || "http://localhost:3000";
+  return set.replace(/\/+$/, "");
 }
 
 export const siteConfig = {
