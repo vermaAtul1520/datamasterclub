@@ -42,6 +42,7 @@ export async function POST(req: NextRequest) {
 
   // Honeypot: real users never fill this hidden field.
   if (body.company) {
+    console.warn("Signup dropped: the hidden spam-trap box was ticked.");
     return NextResponse.json({ ok: true });
   }
 
@@ -109,6 +110,9 @@ export async function POST(req: NextRequest) {
     }
 
     const data = await upstream.json();
+    if (process.env.NODE_ENV === "development") {
+      console.log("Apps Script replied to signup:", JSON.stringify(data).slice(0, 500));
+    }
 
     // Apps Script answers HTTP 200 even when it fails, as { ok: false, error }
     // or { success: false, error }. Only an explicit yes counts as sent, so

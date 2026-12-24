@@ -271,11 +271,11 @@ function Form({ initialTopic }: { initialTopic: string }) {
         <Input id="note" name="note" autoComplete="off" placeholder="Paid ₹49 by GPay…" className={cn(inputClass, "max-w-md")} />
       </details>
 
-      {/* Honeypot: hidden from people, bots fill it. The odd name keeps
-          browser autofill away (a field named "company" gets autofilled and
-          makes a real person look like spam). */}
+      {/* Honeypot: hidden from people, bots tick it. Keep it a checkbox: autofill
+          wrote into the text box that was here, whatever its name, and real
+          signups were dropped as spam. */}
       <input
-        type="text"
+        type="checkbox"
         name="dmc_hp"
         tabIndex={-1}
         autoComplete="off"
