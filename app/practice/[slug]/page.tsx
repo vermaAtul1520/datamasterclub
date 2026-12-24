@@ -5,9 +5,13 @@ import { DataTable } from "@/components/practice/data-table";
 import { Workspace } from "@/components/practice/workspace";
 import { pageMeta } from "@/lib/page-meta";
 import { ScenarioView } from "@/components/practice/scenario-view";
-import { nextItem, practiceItems } from "@/lib/catalog";
+import { getArea, getItem, nextItem, practiceItems, stageFor } from "@/lib/catalog";
 import { datasets, getQuestion, type Question } from "@/lib/practice";
 import { getScenario } from "@/lib/scenarios";
+import { practiceSeo } from "@/lib/seo";
+import { siteConfig, topicLabel } from "@/lib/site-config";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { JsonLdScript } from "@/components/json-ld";
 
 export const dynamicParams = false;
 
@@ -17,14 +21,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/practice/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const s = getScenario(slug);
-  if (s) {
-    const kind = s.area === "design" ? "data engineering system design" : "data pipeline problem";
-    return pageMeta(`/practice/${slug}`, `${s.title}: ${kind}`, s.situation);
-  }
-  const q = getQuestion(slug);
-  if (!q) return {};
-  return pageMeta(`/practice/${slug}`, `${q.title}: SQL question with answer`, `${q.prompt} Run your query in the browser and check it. Hint and solution included.`);
+  const seo = practiceSeo[slug];
+  if (!seo) return {};
+  // The share image comes from opengraph-image.tsx next to this file.
+  return pageMeta(`/practice/${slug}`, seo.title, seo.description, { image: false });
 }
 
 export default async function QuestionPage({ params }: PageProps<"/practice/[slug]">) {
@@ -32,18 +32,55 @@ export default async function QuestionPage({ params }: PageProps<"/practice/[slu
   const next = nextItem(slug);
   const scenario = getScenario(slug);
   const question = getQuestion(slug);
-  if (!scenario && !question) notFound();
+  const item = getItem(slug);
+  if (!item || (!scenario && !question)) notFound();
+  const area = getArea(item.area);
+  const stage = stageFor(item);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
-      <Link href="/practice" className="text-link inline-flex min-h-11 items-center">
-        All practice
-      </Link>
+      <JsonLdScript
+        data={{
+          "@context": "https://schema.org",
+          "@type": "LearningResource",
+          name: practiceSeo[slug].title,
+          description: practiceSeo[slug].description,
+          url: `${siteConfig.publicUrl}/practice/${slug}`,
+          learningResourceType: "Practice problem",
+          educationalLevel: item.level,
+          teaches: item.skill,
+          inLanguage: "en",
+          isAccessibleForFree: true,
+          publisher: { "@type": "Organization", "@id": `${siteConfig.publicUrl}/#org`, name: siteConfig.name, url: siteConfig.publicUrl },
+        }}
+      />
+      <Breadcrumbs
+        trail={[
+          { name: "Practice", path: "/practice" },
+          { name: area.title, path: area.path },
+          { name: item.title, path: `/practice/${slug}` },
+        ]}
+      />
       {scenario ? (
         <ScenarioView scenario={scenario} next={next} />
       ) : (
         question && <SqlView question={question} next={next} />
       )}
+      <nav aria-label="Related" className="mt-12 flex flex-col border-t pt-4 sm:flex-row sm:flex-wrap sm:gap-x-8">
+        <Link href={area.path} className="text-link inline-flex min-h-11 items-center">
+          {area.heading}
+        </Link>
+        {stage && (
+          <Link href={`/roadmap#${stage.id}`} className="text-link inline-flex min-h-11 items-center">
+            On the roadmap: {stage.title}
+          </Link>
+        )}
+        {stage?.notes && (
+          <Link href={`/notes?topic=${encodeURIComponent(stage.notes)}`} className="text-link inline-flex min-h-11 items-center">
+            Get the notes: {topicLabel(stage.notes)}
+          </Link>
+        )}
+      </nav>
     </div>
   );
 }

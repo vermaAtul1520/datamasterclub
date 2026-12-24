@@ -135,10 +135,20 @@ export function ScenarioSteps({
                   <dd className="mt-1">
                     <span className="font-semibold">{best?.text}.</span> {best?.why}
                   </dd>
+                  {s.options
+                    .filter((o) => o !== best)
+                    .map((o) => (
+                      <dd key={o.text} className="mt-2 border-l-2 pl-3 text-muted-foreground">
+                        <span className="font-medium">{o.verdict === "okay" ? "Works, but not the best: " : "Not this: "}{o.text}.</span> {o.why}
+                      </dd>
+                    ))}
                 </div>
               );
             })}
           </dl>
+          <p className="pb-5">
+            <span className="font-semibold">Remember:</span> {scenario.lesson}
+          </p>
         </details>
       )}
     </div>

@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/page-meta";
 
 export const metadata: Metadata = pageMeta(
   "/notes",
-  "Free data engineering notes (PDF)",
+  "Free data engineering notes PDF: SQL, PySpark, Python",
   "Hand-written PDF notes on SQL, Python, PySpark, Databricks, Snowflake, AWS and AI from a working data engineer. Pick your topics and get them by email, free."
 );
 
@@ -17,7 +17,7 @@ export default function NotesPage() {
     <div className="pb-14 lg:pb-0">
       <div className="border-b bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-          <h1 className="display text-5xl sm:text-6xl">Free notes</h1>
+          <h1 className="display text-5xl sm:text-6xl">Free data engineering notes</h1>
           <p className="mt-4 max-w-xl text-xl leading-normal text-muted-foreground">
             Hand-written pages on the tools data teams use, sent to you as PDFs.
           </p>

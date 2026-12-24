@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MarginSection } from "@/components/margin-section";
 import { QuestionList, SolvedCount } from "@/components/practice/question-list";
 import { TodaysQuestion } from "@/components/practice/todays-question";
@@ -7,7 +8,7 @@ import { pageMeta } from "@/lib/page-meta";
 
 export const metadata: Metadata = pageMeta(
   "/practice",
-  "Data engineering practice problems",
+  "Data engineering practice problems with answers",
   "Fix broken pipelines, design data systems and write SQL that runs. Practice on Airflow, Spark, Kafka, BigQuery and AI with every answer explained. Free."
 );
 
@@ -31,7 +32,7 @@ export default function PracticePage() {
       </div>
       <div className="pb-14 lg:pb-0">
         {areas.map((a) => (
-          <MarginSection key={a.id} id={a.id} title={a.title} intro={a.intro}>
+          <MarginSection key={a.id} id={a.id} title={a.title} intro={a.intro} aside={<Link href={a.path} className="text-link inline-flex min-h-11 items-center">How to practise {a.id === "sql" ? "SQL" : a.id === "design" ? "system design" : "pipelines"}</Link>}>
             <QuestionList items={itemsIn(a.id)} />
           </MarginSection>
         ))}

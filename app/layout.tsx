@@ -4,13 +4,11 @@ import { Analytics } from "@vercel/analytics/next";
 import { SiteHeader } from "@/components/site-header";
 import { TabBar } from "@/components/tab-bar";
 import { Footer } from "@/components/sections/footer";
+import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-// Set NEXT_PUBLIC_SITE_URL once the real domain/Vercel URL is live so
-// OpenGraph/Twitter share images resolve to absolute URLs.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 // Kept under ~60 / ~160 characters so Google doesn't truncate them in results.
-const title = "Data Master Club | Data Engineering Notes & Practice";
+const title = "Data Engineering Notes, Practice & Roadmap | Data Master Club";
 const description =
   "Free data engineering notes, practice on pipelines, system design, SQL and AI, and a step-by-step roadmap from Krishna Verma, Data Engineer at Lowe's India.";
 
@@ -44,7 +42,7 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteConfig.publicUrl),
   title: { default: title, template: "%s | Data Master Club" },
   description,
   keywords: [
@@ -66,17 +64,16 @@ export const metadata: Metadata = {
   authors: [{ name: "Krishna Verma" }],
   creator: "Krishna Verma",
   applicationName: "Data Master Club",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-  },
+  // Indexing is allowed by default; this only permits large previews.
+  robots: { "max-image-preview": "large", "max-snippet": -1 },
+  // Search Console: paste its "HTML tag" code into GOOGLE_SITE_VERIFICATION.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
   openGraph: {
     title,
     description,
     siteName: "Data Master Club",
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     images: [
       {
         url: "/og-image.png",

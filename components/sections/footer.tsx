@@ -22,7 +22,7 @@ export function Footer() {
         </div>
         <div className="grid grid-cols-2 gap-x-14">
           <ul>
-            {[...navLinks, { href: "/#about", label: "About Krishna" }].map((l) => (
+            {[...navLinks, { href: "/#about", label: "About Krishna" }, { href: "/privacy", label: "Privacy" }].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="inline-flex min-h-11 items-center font-medium hover:text-primary md:min-h-9">
                   {l.label}

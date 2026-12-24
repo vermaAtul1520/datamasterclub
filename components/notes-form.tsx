@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { track } from "@vercel/analytics";
 import { Check, Loader2, Plus } from "lucide-react";
@@ -121,6 +122,7 @@ function Form({ initialTopic }: { initialTopic: string }) {
       });
       const result = await res.json().catch(() => ({}));
       if (!res.ok) {
+        track("signup_failed", { status: res.status });
         setFailure(result.error || "We couldn’t send your request. Please try again.");
         return;
       }
@@ -296,6 +298,9 @@ function Form({ initialTopic }: { initialTopic: string }) {
             "Send me the PDF"
           )}
         </Button>
+        <p className="mt-3 text-muted-foreground">
+          We use your email to send the notes you ask for. <Link href="/privacy" className="text-link">Privacy</Link>
+        </p>
         <p role="alert" className={cn("font-medium text-destructive", failure && "mt-3")}>
           {failure}
         </p>

@@ -21,6 +21,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | SQL questions and their tables | `lib/practice.ts` (each question becomes `/practice/<slug>`) |
 | Pipeline and system design problems | `lib/scenarios.ts` (also `/practice/<slug>`) |
 | Practice areas and their order | `lib/catalog.ts` |
+| Search titles and descriptions for each problem (required) | `lib/seo.ts` |
+| Privacy page (keep it true to the code) | `app/privacy/page.tsx` |
 | Roadmap stages and topics | `lib/roadmap.ts` |
 | Colours and type | `app/globals.css` |
 

@@ -1,23 +1,17 @@
 import type { MetadataRoute } from "next";
-import { practiceItems } from "@/lib/catalog";
+import { areas, practiceItems } from "@/lib/catalog";
 import { siteConfig } from "@/lib/site-config";
 
+// No lastModified: a build date would claim every page changed on every deploy,
+// and Google stops trusting dates like that. It ignores priority and changefreq.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteConfig.publicUrl.replace(/\/$/, "");
-  const lastModified = new Date();
   return [
-    { url: base, lastModified, changeFrequency: "weekly", priority: 1 },
-    ...["/notes", "/practice", "/roadmap"].map((p) => ({
-      url: base + p,
-      lastModified,
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    })),
-    ...practiceItems.map((q) => ({
-      url: `${base}/practice/${q.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-  ];
+    "",
+    "/notes",
+    "/practice",
+    ...areas.map((a) => a.path),
+    "/roadmap",
+    ...practiceItems.map((i) => `/practice/${i.slug}`),
+    "/privacy",
+  ].map((path) => ({ url: siteConfig.publicUrl + path }));
 }
