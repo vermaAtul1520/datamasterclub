@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { InstagramIcon } from "@/components/icons/brand-icons";
 import { buttonVariants } from "@/components/ui/button";
 import { instagramShowcase, socialLinks } from "@/lib/site-config";
@@ -23,23 +22,22 @@ export function InstagramFollowCard() {
         </div>
         <div className="min-w-0">
           <p className="font-medium text-foreground">{instagramShowcase.handle}</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-muted-foreground">
             {instagramShowcase.followers
-              ? `${instagramShowcase.followers} followers · Data & AI in 60 seconds`
-              : "Data & AI in 60 seconds"}
+              ? `${instagramShowcase.followers} followers`
+              : "Data Master Club"}
           </p>
         </div>
       </div>
-      <p className="text-sm text-muted-foreground">{instagramShowcase.pitch}</p>
+      <p className="text-muted-foreground">{instagramShowcase.pitch}</p>
       <a
         href={socialLinks.instagram}
         target="_blank"
         rel="noopener noreferrer"
-        className={cn(buttonVariants({ size: "lg" }), "h-11 rounded-xl text-sm")}
+        className={cn(buttonVariants(), "self-start")}
       >
         <InstagramIcon className="size-4" />
         Follow on Instagram
-        <ArrowUpRight className="size-4" />
       </a>
     </div>
   );

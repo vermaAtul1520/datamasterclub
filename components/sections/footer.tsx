@@ -1,63 +1,49 @@
 import Image from "next/image";
-import { socialLinks } from "@/lib/site-config";
-import { LinkedinIcon, InstagramIcon, YoutubeIcon } from "@/components/icons/brand-icons";
+import Link from "next/link";
+import { navLinks, socialLinks } from "@/lib/site-config";
 
 const year = new Date().getFullYear();
+const social = [
+  { label: "YouTube", href: socialLinks.youtube },
+  { label: "Instagram", href: socialLinks.instagram },
+  { label: "LinkedIn", href: socialLinks.linkedin },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/60 bg-card/30">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-2">
-            <Image
-              src="/logo.webp"
-              alt="Data Master Club"
-              width={32}
-              height={32}
-              className="rounded-md"
-            />
-            <span className="font-heading text-sm font-semibold text-foreground">
-              Data Master Club
-            </span>
+    <footer className="border-t bg-paper pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-start md:justify-between">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <Image src="/logo.webp" alt="" width={36} height={36} className="rounded-md" />
+            <span className="title text-xl">Data Master Club</span>
           </div>
-          <div className="flex items-center gap-4">
-            <a
-              href={socialLinks.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-              className="text-muted-foreground transition-colors hover:text-primary"
-            >
-              <YoutubeIcon className="size-5" />
-            </a>
-            <a
-              href={socialLinks.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="text-muted-foreground transition-colors hover:text-primary"
-            >
-              <InstagramIcon className="size-5" />
-            </a>
-            <a
-              href={socialLinks.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-muted-foreground transition-colors hover:text-primary"
-            >
-              <LinkedinIcon className="size-5" />
-            </a>
-          </div>
+          <p className="mt-3 text-muted-foreground">&copy; {year} Data Master Club. All rights reserved.</p>
         </div>
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-border/60 pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center">
-          <p>&copy; {year} Data Master Club. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="#get-pdfs" className="transition-colors hover:text-foreground">Free PDFs</a>
-            <a href="#about" className="transition-colors hover:text-foreground">About</a>
-            <a href="#instagram" className="transition-colors hover:text-foreground">Instagram</a>
-          </div>
+        <div className="grid grid-cols-2 gap-x-14">
+          <ul>
+            {[...navLinks, { href: "/#about", label: "About Krishna" }].map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-flex min-h-11 items-center font-medium hover:text-primary md:min-h-9">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul>
+            {social.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center font-medium hover:text-primary md:min-h-9"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

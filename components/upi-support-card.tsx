@@ -21,18 +21,12 @@ export function UpiSupportCard() {
   }
 
   return (
-    <div className="flex flex-col gap-5 rounded-2xl border border-border bg-card/60 p-6">
-      <div>
-        <h3 className="font-heading text-lg font-medium text-foreground">
-          Support the work (optional)
-        </h3>
-        <p className="mt-1 text-sm text-muted-foreground">
-          All PDFs are completely free — no paywall, ever. If they helped
-          you, a small UPI contribution helps fund more free resources.
-        </p>
-      </div>
+    <div className="flex max-w-md flex-col gap-4">
+      <p className="text-muted-foreground">
+        On your phone, pick an amount to open your UPI app. On a computer, scan the code.
+      </p>
 
-      <div className="mx-auto overflow-hidden rounded-xl border border-border bg-white p-3">
+      <div className="self-start rounded-md border bg-white p-3">
         <Image
           src={upiSupport.qrImage}
           alt="Scan to pay via UPI"
@@ -44,26 +38,26 @@ export function UpiSupportCard() {
       <button
         type="button"
         onClick={copyUpiId}
-        className="flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm text-foreground transition-colors hover:border-primary/50"
+        className="flex items-center justify-center gap-2 min-h-11 rounded-md border border-input bg-background px-3 font-mono text-[0.9375rem] hover:border-primary"
       >
         {copied ? (
           <>
-            <Check className="size-4 text-primary" /> Copied
+            <Check className="size-4 text-correct" /> Copied
           </>
         ) : (
           <>
             <Copy className="size-4 text-muted-foreground" />
-            {upiSupport.payeeId}
+            <span className="min-w-0 truncate">{upiSupport.payeeId}</span>
           </>
         )}
       </button>
 
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className="flex gap-2">
         {upiSupport.suggestedAmounts.map((amount) => (
           <a
             key={amount}
             href={buildUpiLink(amount)}
-            className="flex-1 rounded-lg border border-border bg-background py-2 text-center text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+            className="flex min-h-11 flex-1 items-center justify-center rounded-md border border-input font-semibold hover:border-primary hover:text-primary"
           >
             ₹{amount}
           </a>
@@ -74,12 +68,8 @@ export function UpiSupportCard() {
         href={buildUpiLink()}
         className={cn(buttonVariants({ variant: "default" }), "w-full")}
       >
-        Pay via UPI app
+        Choose another amount
       </a>
-
-      <p className="text-center text-xs text-muted-foreground">
-        Opens your UPI app on mobile. On desktop, scan the QR instead.
-      </p>
     </div>
   );
 }

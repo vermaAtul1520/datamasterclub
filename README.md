@@ -1,7 +1,7 @@
-# Data Master Club — Landing Page
+# Data Master Club
 
 Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui. See `info.md` for
-the full client brief and roadmap.
+the original client brief and `docs/PLAN-2027.md` for the 12-month plan.
 
 ## Getting started
 
@@ -13,10 +13,25 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Where things are
+
+| To change | Edit |
+|---|---|
+| Follower counts, links, bio, Instagram posts | `lib/site-config.ts` |
+| SQL questions and their tables | `lib/practice.ts` (each question becomes `/practice/<slug>`) |
+| Roadmap stages and topics | `lib/roadmap.ts` |
+| Colours and type | `app/globals.css` |
+
+SQL runs in the visitor's browser with [sql.js](https://github.com/sql-js/sql.js) 1.17.0 (SQLite, MIT),
+stored in `public/sql/` and loaded on the first run. Learner progress is kept in `localStorage`
+(`lib/progress.ts`).
+
+The highlighter yellow always means "chosen" or "done". Don't use it as decoration.
+
 ## Lead capture
 
 The signup form posts to `app/api/subscribe/route.ts`, which validates the
-email and checks a honeypot field, then forwards `{ email, source }` as JSON
+email and checks a honeypot field, then forwards the name, email, topics and traffic source as JSON
 to `LEADS_WEBHOOK_URL` — a Google Apps Script Web App that appends a row to
 a Google Sheet. Until that URL is set, the form correctly shows a "not
 connected yet" error instead of pretending to succeed.

@@ -1,12 +1,18 @@
 export const siteConfig = {
   name: "Data Master Club",
-  tagline: "Practical, real-world data & AI skills — taught by an engineer who does it daily.",
+  tagline: "Free data engineering notes, SQL practice and a step-by-step roadmap from a working data engineer.",
   communityInviteUrl:
     process.env.NEXT_PUBLIC_COMMUNITY_INVITE_URL || "#",
   // Used inside LinkedIn shout-out text, so it must be the real public domain
   // in production (set NEXT_PUBLIC_SITE_URL).
   publicUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 };
+
+export const navLinks = [
+  { href: "/notes", label: "Notes" },
+  { href: "/practice", label: "Practice" },
+  { href: "/roadmap", label: "Roadmap" },
+];
 
 export const upiSupport = {
   payeeId: "krishnaverma2281@okhdfcbank",
@@ -39,7 +45,7 @@ export const instagramShowcase = {
   handle: "@datamasterclub",
   followers: "7.5K+", // update as it grows
   pitch:
-    "Hand-written notes on SQL, Python, AWS, data engineering and agentic AI. Comment the keyword on any post and the full PDF lands in your DMs — free.",
+    "New pages go up on Instagram first. Comment the keyword on a post and the full PDF arrives in your DMs.",
   //   - visual: built-in topic graphic shown while the embed loads (or if it's blocked)
   //   - keyword: the "Comment X to get the PDF" word from the post caption
   posts: [
@@ -80,82 +86,36 @@ export const instagramShowcase = {
   }[],
 };
 
-export const stats = [
-  { label: "Years in data engineering", value: "6+" },
-  {
-    label: "Data Engineer",
-    value: "Lowe's India",
-    logo: "/logos/lowes.svg",
-    logoWidth: 47, // lowes.svg is a ~2.12:1 wide mark — keep its real aspect ratio
-    logoHeight: 22,
-  },
-  {
-    label: "Previously",
-    value: "Ex-Airtel Digital",
-    logo: "/logos/airtel.svg",
-    logoWidth: 22,
-    logoHeight: 22,
-  },
-  { label: "LinkedIn followers", value: "14K+" },
-];
-
-export const valueCards = [
-  {
-    title: "Practical tutorials",
-    description:
-      "Step-by-step lessons on the tools used in production — not toy examples.",
-  },
-  {
-    title: "Real-world data engineering",
-    description:
-      "Pipelines, warehousing, and ETL patterns pulled straight from daily engineering work.",
-  },
-  {
-    title: "A community to learn with",
-    description:
-      "Ask questions, compare notes, and stay accountable alongside other learners.",
-  },
-  {
-    title: "Free resources",
-    description:
-      "Guides, cheat sheets, and project ideas — no paywall on the fundamentals.",
-  },
-];
-
-export const topics = [
-  "SQL",
-  "Python",
-  "Java",
-  "GCP & BigQuery",
-  "Apache Kafka",
-  "Apache Spark",
+// Shown in the notes form only when the live list (the sheet's Config tab)
+// can't be loaded. Keep the names identical to the sheet.
+export const fallbackTopics = [
+  "System Design Data Engineering",
+  "PySpark",
   "Databricks",
-  "ETL",
-  "Data Warehousing",
-  "AI & Analytics",
+  "Snowflake",
+  "Data Analyst",
+  "Data engineering tools",
+  "Azure",
+  "Aws",
+  "GCP",
+  "AI",
+  "Python",
+  "Sql",
+  "Everything",
 ];
+
+// Display only. The form always submits the sheet's own spelling, so the
+// PDF lookup keeps working.
+const topicLabels: Record<string, string> = { Sql: "SQL", Aws: "AWS" };
+export const topicLabel = (topic: string) => topicLabels[topic] ?? topic;
 
 export const krishnaBio = {
   name: "Krishna Verma",
-  role: "Data Engineer @ Lowe's India",
-  bio: "Krishna Verma is a Data Engineer at Lowe's India with 6+ years building real-world data systems, previously at Airtel Digital. He works daily with the same tools he teaches — GCP, BigQuery, Kafka, Spark, Databricks, and large-scale ETL. Through Data Master Club, he breaks data engineering and AI down into simple, practical lessons for people at every stage.",
-  // Drop the real logo files in public/logos/ (lowes.svg, airtel.svg) — the
-  // badge quietly falls back to text-only until they're there.
-  employers: [
-    {
-      name: "Lowe's India",
-      logo: "/logos/lowes.svg",
-      label: "Data Engineer @ Lowe's India",
-      logoWidth: 34, // lowes.svg is a ~2.12:1 wide mark — keep its real aspect ratio
-      logoHeight: 16,
-    },
-    {
-      name: "Airtel Digital",
-      logo: "/logos/airtel.svg",
-      label: "Ex-Airtel Digital",
-      logoWidth: 16,
-      logoHeight: 16,
-    },
+  linkedinFollowers: "14K+", // update as it grows
+  bio: "Krishna is a data engineer at Lowe’s India with more than six years of building real data systems, and was at Airtel Digital before that. The tools in these notes are the ones Krishna uses at work: GCP, BigQuery, Kafka, Spark and Databricks.",
+  work: [
+    // lowes.svg is a ~2.12:1 wide mark: keep its real aspect ratio
+    { label: "Now", company: "Lowe’s India", logo: "/logos/lowes.svg", logoWidth: 47, logoHeight: 22 },
+    { label: "Before", company: "Airtel Digital", logo: "/logos/airtel.svg", logoWidth: 22, logoHeight: 22 },
   ],
-  badges: ["6+ years experience", "Verified"],
 };

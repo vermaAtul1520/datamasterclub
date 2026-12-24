@@ -1,13 +1,23 @@
 import type { MetadataRoute } from "next";
+import { questions } from "@/lib/practice";
 import { siteConfig } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const base = siteConfig.publicUrl.replace(/\/$/, "");
+  const lastModified = new Date();
   return [
-    {
-      url: siteConfig.publicUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+    { url: base, lastModified, changeFrequency: "weekly", priority: 1 },
+    ...["/notes", "/practice", "/roadmap"].map((p) => ({
+      url: base + p,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    })),
+    ...questions.map((q) => ({
+      url: `${base}/practice/${q.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ];
 }
