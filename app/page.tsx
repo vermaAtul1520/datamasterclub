@@ -13,13 +13,19 @@ import { SafeLogo } from "@/components/safe-logo";
 import { Hero } from "@/components/sections/hero";
 import { SourceBanner } from "@/components/source-banner";
 import { buttonVariants } from "@/components/ui/button";
-import { questions } from "@/lib/practice";
+import { getItem, practiceItems } from "@/lib/catalog";
 import { instagramShowcase, krishnaBio, socialLinks } from "@/lib/site-config";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-// One from each level, so visitors can judge where they stand.
-const sampleSlugs = ["total-spend-per-customer", "second-highest-salary", "remove-duplicate-events", "longest-failure-streaks"];
+// A spread across areas and tools, so the range is clear at a glance.
+const sampleSlugs = [
+  "one-spark-task-never-finishes",
+  "assistant-quotes-old-policy",
+  "design-live-delivery-map",
+  "kafka-consumer-falling-behind",
+  "top-earner-per-department",
+];
 
 const channels = [
   { name: "YouTube", detail: "Open Data Insights by Krishna", href: socialLinks.youtube, icon: YoutubeIcon },
@@ -28,7 +34,7 @@ const channels = [
 ];
 
 export default function Home() {
-  const samples = sampleSlugs.flatMap((s) => questions.filter((q) => q.slug === s));
+  const samples = sampleSlugs.flatMap((s) => getItem(s) ?? []);
 
   return (
     <>
@@ -45,16 +51,16 @@ export default function Home() {
       </MarginSection>
 
       <MarginSection
-        title="Practise SQL that runs"
-        intro="Write SQL, run it, and see at once whether your answer is right. Works on your phone too."
+        title="Practise the actual job"
+        intro="Find out why a pipeline broke, decide how to build a system, or write SQL that runs. Every answer is explained."
         aside={
           <Link href="/practice" className={buttonVariants({ variant: "outline" })}>
-            See all {questions.length} questions
+            See all {practiceItems.length} problems
           </Link>
         }
       >
         <QuestionList
-          items={samples.map((q) => ({ slug: q.slug, title: q.title, level: q.level, skill: `${q.level}, ${q.skill}` }))}
+          items={samples}
         />
       </MarginSection>
 

@@ -54,7 +54,7 @@ export function ThankYouPanel({
         )}
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/practice" className={buttonVariants()}>
-            Practise SQL while you wait
+            Fix a pipeline while you wait
           </Link>
           {siteConfig.communityInviteUrl !== "#" && (
             <a href={siteConfig.communityInviteUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline" })}>

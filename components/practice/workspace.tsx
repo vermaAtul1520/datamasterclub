@@ -86,7 +86,7 @@ export function Workspace({
                   <span className="marked">Correct</span>
                 </p>
                 <Link href={next ? `/practice/${next.slug}` : "/practice"} className={buttonVariants()}>
-                  {next ? `Next: ${next.title}` : "All questions"}
+                  {next ? `Next: ${next.title}` : "All practice"}
                 </Link>
               </div>
             ) : (

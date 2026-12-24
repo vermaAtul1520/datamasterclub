@@ -10,9 +10,9 @@ import "./globals.css";
 // OpenGraph/Twitter share images resolve to absolute URLs.
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 // Kept under ~60 / ~160 characters so Google doesn't truncate them in results.
-const title = "Data Master Club | Free Data Engineering Notes & SQL Practice";
+const title = "Data Master Club | Data Engineering Notes & Practice";
 const description =
-  "Free hand-written notes, SQL questions you can run in your browser, and a step-by-step data engineering roadmap from Krishna Verma, Data Engineer at Lowe's India.";
+  "Free data engineering notes, practice on pipelines, system design, SQL and AI, and a step-by-step roadmap from Krishna Verma, Data Engineer at Lowe's India.";
 
 // Fonts are self-hosted from @fontsource-variable packages instead of
 // next/font/google: Google's loader downloads the fonts at build time, and a
@@ -61,6 +61,7 @@ export const metadata: Metadata = {
     "Databricks",
     "ETL",
     "data warehousing",
+    "system design",
   ],
   authors: [{ name: "Krishna Verma" }],
   creator: "Krishna Verma",
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Data Master Club: free data engineering notes, SQL practice and roadmap",
+        alt: "Data Master Club: free data engineering notes, practice and roadmap",
       },
     ],
   },
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${anek.variable} ${kalam.variable} ${mono.variable} h-full antialiased`}
     >
       <body

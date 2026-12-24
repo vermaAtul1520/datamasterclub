@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { StartPicker } from "@/components/roadmap/path-picker";
 import { RoadmapProgress, StageList } from "@/components/roadmap/stage-list";
 import { pageMeta } from "@/lib/page-meta";
-import { questions } from "@/lib/practice";
+import { practiceItems } from "@/lib/catalog";
 import { stages } from "@/lib/roadmap";
 
 export const metadata: Metadata = pageMeta(
@@ -32,7 +32,7 @@ export default function RoadmapPage() {
           </div>
         </div>
       </div>
-      <StageList practiceTitles={Object.fromEntries(questions.map((q) => [q.slug, q.title]))} />
+      <StageList practiceTitles={Object.fromEntries(practiceItems.map((q) => [q.slug, q.title]))} />
     </>
   );
 }

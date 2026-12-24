@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Data Master Club",
-  tagline: "Free data engineering notes, SQL practice and a step-by-step roadmap from a working data engineer.",
+  tagline: "Free data engineering notes, hands-on practice and a step-by-step roadmap from a working data engineer.",
   communityInviteUrl:
     process.env.NEXT_PUBLIC_COMMUNITY_INVITE_URL || "#",
   // Used inside LinkedIn shout-out text, so it must be the real public domain

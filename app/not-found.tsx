@@ -12,7 +12,7 @@ export default function NotFound() {
             Go to the home page
           </Link>
           <Link href="/practice" className={buttonVariants({ variant: "outline" })}>
-            Practise SQL
+            Go to practice
           </Link>
         </div>
       </div>

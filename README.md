@@ -19,6 +19,8 @@ Open [http://localhost:3000](http://localhost:3000).
 |---|---|
 | Follower counts, links, bio, Instagram posts | `lib/site-config.ts` |
 | SQL questions and their tables | `lib/practice.ts` (each question becomes `/practice/<slug>`) |
+| Pipeline and system design problems | `lib/scenarios.ts` (also `/practice/<slug>`) |
+| Practice areas and their order | `lib/catalog.ts` |
 | Roadmap stages and topics | `lib/roadmap.ts` |
 | Colours and type | `app/globals.css` |
 

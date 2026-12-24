@@ -1,5 +1,5 @@
 // The learning path. Order matters: each stage leans on the one before it.
-// `practice` = slugs from lib/practice.ts, `notes` = topic to pre-select in the
+// `practice` = slugs from lib/catalog.ts, `notes` = topic to pre-select in the
 // notes form, spelled as in the sheet. Leave it out if there is no PDF yet.
 
 export type Stage = {
@@ -44,6 +44,7 @@ export const stages: Stage[] = [
     ],
     build: "Write a script that pulls data from a free API every day and saves it as clean files.",
     ready: "Your script handles a failed request without crashing or saving half a file.",
+    practice: ["revenue-went-blank"],
     notes: "Python",
   },
   {
@@ -59,7 +60,7 @@ export const stages: Stage[] = [
     ],
     build: "Design a star schema for an online shop and load it into BigQuery.",
     ready: "You can explain why a table is partitioned the way it is, and what a query on it costs.",
-    practice: ["cancellation-rate-by-month", "find-missing-dates"],
+    practice: ["query-scans-the-whole-table", "design-copy-production-database"],
     notes: "GCP",
   },
   {
@@ -75,7 +76,7 @@ export const stages: Stage[] = [
     ],
     build: "Schedule your Python script in Airflow, load the warehouse and add three quality checks.",
     ready: "You can run yesterday’s load twice and get the same table.",
-    practice: ["remove-duplicate-events", "longest-failure-streaks"],
+    practice: ["sales-doubled-overnight", "design-daily-shop-report", "remove-duplicate-events"],
     notes: "Data engineering tools",
   },
   {
@@ -91,6 +92,7 @@ export const stages: Stage[] = [
     ],
     build: "Rewrite one of your pipelines in PySpark and make its slowest stage faster.",
     ready: "You can look at a slow job and say which stage is the problem and why.",
+    practice: ["one-spark-task-never-finishes"],
     notes: "PySpark",
   },
   {
@@ -106,6 +108,7 @@ export const stages: Stage[] = [
     ],
     build: "Stream fake orders through Kafka and keep a live count of sales per minute.",
     ready: "You can explain what happens to messages when a consumer crashes.",
+    practice: ["kafka-consumer-falling-behind", "design-live-delivery-map"],
   },
   {
     id: "cloud",
@@ -135,6 +138,7 @@ export const stages: Stage[] = [
     ],
     build: "Build a small assistant that answers questions from your own notes and shows its source.",
     ready: "You can explain where a wrong answer came from: the data, the retrieval or the model.",
+    practice: ["assistant-quotes-old-policy", "design-company-docs-assistant"],
     notes: "AI",
   },
 ];

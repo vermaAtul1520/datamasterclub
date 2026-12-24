@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { Check } from "lucide-react";
+import type { PracticeItem } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
 
-export type QuestionSummary = { slug: string; title: string; skill: string; level: string };
-
-export function QuestionList({ items }: { items: QuestionSummary[] }) {
+export function QuestionList({ items }: { items: PracticeItem[] }) {
   const { solved } = useProgress();
 
   return (
@@ -29,7 +28,9 @@ export function QuestionList({ items }: { items: QuestionSummary[] }) {
               </span>
               <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-6">
                 <span className="block text-lg font-semibold leading-snug group-hover:text-primary">{q.title}</span>
-                <span className="block shrink-0 text-muted-foreground">{q.skill}</span>
+                <span className="block shrink-0 text-muted-foreground">
+                  {q.level}, {q.skill}
+                </span>
               </span>
             </Link>
           </li>

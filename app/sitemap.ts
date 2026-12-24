@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { questions } from "@/lib/practice";
+import { practiceItems } from "@/lib/catalog";
 import { siteConfig } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.9,
     })),
-    ...questions.map((q) => ({
+    ...practiceItems.map((q) => ({
       url: `${base}/practice/${q.slug}`,
       lastModified,
       changeFrequency: "monthly" as const,
