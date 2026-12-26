@@ -1,15 +1,21 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import "./shadcn.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-body);
+  --font-sans: var(--font-anek);
   --font-mono: var(--font-mono-brand);
-  --font-heading: var(--font-heading);
+  --font-hand: var(--font-kalam);
+  --font-heading: var(--font-anek);
+  --color-marker: var(--marker);
+  --color-margin: var(--margin-line);
+  --color-rule: var(--rule);
+  --color-correct: var(--correct);
+  --color-paper: var(--paper);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,59 +54,73 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Data Master Club is a fixed dark-theme brand — no light mode. */
-:root,
-.dark {
-  --background: #0a0e1a;
-  --foreground: #e6edf7;
-  --card: #111827;
-  --card-foreground: #e6edf7;
-  --popover: #111827;
-  --popover-foreground: #e6edf7;
-  --primary: #3b82f6;
-  --primary-foreground: #f5f9ff;
-  --secondary: #111827;
-  --secondary-foreground: #e6edf7;
-  --muted: #111827;
-  --muted-foreground: #8b97ad;
-  --accent: #1f2a3c;
-  --accent-foreground: #e6edf7;
-  --destructive: #ef4444;
-  --border: #1f2a3c;
-  --input: #1f2a3c;
-  --ring: #3b82f6;
-  --chart-1: #3b82f6;
-  --chart-2: #4f8cff;
-  --chart-3: #00a3ff;
-  --chart-4: #8b97ad;
-  --chart-5: #1f2a3c;
-  --radius: 1rem;
-  --sidebar: #111827;
-  --sidebar-foreground: #e6edf7;
-  --sidebar-primary: #3b82f6;
-  --sidebar-primary-foreground: #f5f9ff;
-  --sidebar-accent: #1f2a3c;
-  --sidebar-accent-foreground: #e6edf7;
-  --sidebar-border: #1f2a3c;
-  --sidebar-ring: #3b82f6;
-
-  --glow-gradient: linear-gradient(135deg, #4f8cff 0%, #00a3ff 100%);
+/* The look comes from Krishna's hand-written notes: white ruled paper,
+   ballpoint blue, a red margin line, a yellow highlighter.
+   The highlighter (--marker) always means something: chosen, or done.
+   Don't use it as decoration. */
+:root {
+  --background: #ffffff;
+  --paper: #f6f8fe;
+  --foreground: #14183a;
+  --card: #ffffff;
+  --card-foreground: #14183a;
+  --popover: #ffffff;
+  --popover-foreground: #14183a;
+  --primary: #2336d0;
+  --primary-foreground: #ffffff;
+  --secondary: #edf1fd;
+  --secondary-foreground: #14183a;
+  --muted: #edf1fd;
+  --muted-foreground: #535a7d;
+  --accent: #edf1fd;
+  --accent-foreground: #14183a;
+  --destructive: #c4223f;
+  --border: #d3dbf0;
+  --input: #98a4ca;
+  --ring: #2336d0;
+  --marker: #ffe84d;
+  --margin-line: #ee7b92;
+  --rule: #dfe7f8;
+  --correct: #0b7547;
+  --radius: 0.5rem;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans scroll-smooth;
     scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: rgb(35 54 208 / 0.12);
   }
-}
-
-@layer base {
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a,
+  button,
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--marker);
+    color: var(--foreground);
+  }
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
@@ -114,4 +134,97 @@
       animation-duration: 0.01ms !important;
     }
   }
+}
+
+@layer components {
+  /* Anek has a width axis: headlines run slightly condensed and heavy. */
+  .display {
+    font-weight: 750;
+    font-stretch: 88%;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+  .title {
+    font-weight: 700;
+    font-stretch: 92%;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+  }
+
+  /* Ruled page. Everything inside sits on a 2rem line, so keep children to
+     leading-8 and multiples of 2rem. */
+  .sheet {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background-color: var(--background);
+    background-image: linear-gradient(to bottom, transparent calc(2rem - 1px), var(--rule) calc(2rem - 1px));
+    background-size: 100% 2rem;
+    line-height: 2rem;
+    padding: 2rem 1rem 2rem 3rem;
+    box-shadow: 0 1px 0 var(--border), 0 18px 40px -28px rgb(35 54 208 / 0.45);
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 2.25rem;
+    width: 1px;
+    background: var(--margin-line);
+  }
+  @media (min-width: 640px) {
+    .sheet {
+      padding: 2rem 2rem 2rem 5rem;
+    }
+    .sheet::before {
+      left: 4rem;
+    }
+  }
+
+  .marked {
+    background: linear-gradient(to bottom, transparent 8%, var(--marker) 8% 92%, transparent 92%);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding-inline: 0.2em;
+    margin-inline: -0.2em;
+  }
+
+  /* The dashed "Exam Tip" box from the notes. */
+  .tip {
+    border: 1.5px dashed var(--margin-line);
+    border-radius: 0.375rem;
+    padding: 0.875rem 1rem;
+  }
+
+  .text-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* SQL colours, matched to the pens in the notes. */
+.sql-kw {
+  color: var(--primary);
+  font-weight: 600;
+}
+.sql-str {
+  color: var(--correct);
+}
+.sql-num {
+  color: #a52040;
+}
+.sql-com {
+  color: var(--muted-foreground);
 }

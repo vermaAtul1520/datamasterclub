@@ -36,8 +36,8 @@ export function SourceBanner() {
   }
 
   return (
-    <div className="border-b border-border/60 bg-primary/10">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 text-sm sm:px-6">
+    <div className="border-b bg-secondary">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-1 leading-snug sm:px-6">
         {fromInstagram ? (
           <LinkedinIcon className="size-4 shrink-0 text-primary" />
         ) : (
@@ -46,24 +46,24 @@ export function SourceBanner() {
         <p className="flex-1 text-muted-foreground">
           {fromInstagram ? (
             <>
-              Hey Instagram fam 👋 Krishna writes deeper breakdowns on LinkedIn too.{" "}
+              Here from Instagram? Krishna writes longer breakdowns on LinkedIn.{" "}
               <a
                 href={socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-foreground underline-offset-4 hover:underline"
+                className="text-link"
               >
-                Connect with him →
+                Connect there
               </a>
             </>
           ) : (
             <>
-              Welcome from LinkedIn 👋 Prefer quick visual explainers?{" "}
+              Here from LinkedIn? The hand-written pages are on Instagram.{" "}
               <a
                 href="#instagram"
-                className="font-medium text-foreground underline-offset-4 hover:underline"
+                className="text-link"
               >
-                See the Instagram page →
+                See them
               </a>
             </>
           )}
@@ -72,7 +72,7 @@ export function SourceBanner() {
           type="button"
           onClick={dismiss}
           aria-label="Dismiss"
-          className="rounded p-1 text-muted-foreground hover:text-foreground"
+          className="-mr-3 flex size-11 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground"
         >
           <X className="size-4" />
         </button>

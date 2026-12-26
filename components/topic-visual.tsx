@@ -15,7 +15,7 @@ function TimeSeries() {
   return (
     <pre className="w-full overflow-hidden rounded-lg border border-border/70 bg-background/80 p-3 font-mono text-[10px] leading-relaxed text-muted-foreground sm:text-[11px]">
       <span className="text-primary">SELECT</span> day, sales,{"\n"}
-      {"  "}sales - <span className="text-sky-300">LAG</span>(sales){"\n"}
+      {"  "}sales - <span className="text-correct">LAG</span>(sales){"\n"}
       {"  "}
       <span className="text-primary">OVER</span> (<span className="text-primary">ORDER BY</span> day){"\n"}
       {"  "}
@@ -43,7 +43,7 @@ function Cluster() {
         ))}
       </div>
       <div className="w-full rounded-md border border-border/70 bg-background/80 px-2 py-1 text-center font-mono text-[9px] text-muted-foreground sm:text-[10px]">
-        S3 · Spark · Hive
+        S3, Spark, Hive
       </div>
     </div>
   );
@@ -54,7 +54,7 @@ function Sql() {
     <pre className="w-full overflow-hidden rounded-lg border border-border/70 bg-background/80 p-3 font-mono text-[10px] leading-relaxed text-muted-foreground sm:text-[11px]">
       <span className="text-primary">SELECT</span> name, salary,{"\n"}
       {"  "}
-      <span className="text-sky-300">ROW_NUMBER</span>(){" "}
+      <span className="text-correct">ROW_NUMBER</span>(){" "}
       <span className="text-primary">OVER</span> ({"\n"}
       {"    "}
       <span className="text-primary">PARTITION BY</span> dept{"\n"}
@@ -92,7 +92,7 @@ function Pipeline() {
 
 function Snowflake() {
   const layers = [
-    { name: "Cloud services", note: "auth · metadata · optimizer" },
+    { name: "Cloud services", note: "auth, metadata, optimizer" },
     { name: "Compute", note: "virtual warehouses" },
     { name: "Storage", note: "micro-partitions" },
   ];

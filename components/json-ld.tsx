@@ -38,10 +38,14 @@ export function JsonLd() {
     ],
   };
 
+  return <JsonLdScript data={data} />;
+}
+
+export function JsonLdScript({ data }: { data: object }) {
   return (
     <script
       type="application/ld+json"
-      // JSON.stringify of static config; "<" escaped so it can't close the tag.
+      // JSON.stringify of our own content; "<" escaped so it can't close the tag.
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );

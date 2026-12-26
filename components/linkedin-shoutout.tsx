@@ -75,10 +75,10 @@ export function LinkedinShoutout({ topic = "" }: { topic?: string }) {
             aria-checked={t.id === templateId}
             onClick={() => pickTemplate(t.id)}
             className={cn(
-              "rounded-full border px-3 py-1 text-xs transition-colors",
+              "min-h-11 rounded-md border px-3.5 font-medium",
               t.id === templateId
-                ? "border-primary/60 bg-primary/15 text-foreground"
-                : "border-border text-muted-foreground hover:text-foreground"
+                ? "border-foreground bg-marker"
+                : "border-input hover:border-primary hover:text-primary"
             )}
           >
             {t.label}
@@ -93,8 +93,8 @@ export function LinkedinShoutout({ topic = "" }: { topic?: string }) {
         id="shoutout-text"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        rows={7}
-        className="w-full resize-y rounded-xl border border-border bg-background/60 p-3 text-sm leading-relaxed text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+        rows={9}
+        className="w-full resize-y rounded-md border border-input bg-background p-3.5 text-base leading-relaxed text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
       />
 
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -105,7 +105,7 @@ export function LinkedinShoutout({ topic = "" }: { topic?: string }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => void handleCopy()}
-          className={cn(buttonVariants({ size: "lg" }), "h-11 flex-1 rounded-xl text-sm")}
+          className={buttonVariants()}
         >
           <LinkedinIcon className="size-4" />
           Copy &amp; open LinkedIn
@@ -113,24 +113,24 @@ export function LinkedinShoutout({ topic = "" }: { topic?: string }) {
         <button
           type="button"
           onClick={() => void handleCopy()}
-          className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 rounded-xl text-sm")}
+          className={buttonVariants({ variant: "outline" })}
         >
           {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
           {copied ? "Copied" : "Copy text"}
         </button>
       </div>
 
-      <ol className="list-decimal space-y-1 pl-5 text-xs text-muted-foreground">
-        <li>If the post box opens empty, just paste — the text is already copied.</li>
+      <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
+        <li>If the post box opens empty, paste. The text is already copied.</li>
         <li>
-          Type <span className="font-mono text-foreground">@Krishna</span> and pick{" "}
+          Type <span className="font-semibold text-foreground">@Krishna</span> and pick{" "}
           <span className="text-foreground">{krishnaLinkedinName}</span> from the list so he gets
           tagged (LinkedIn doesn&apos;t let websites add tags for you).
         </li>
         {inAppBrowser && (
           <li>
-            You&apos;re in an in-app browser — if LinkedIn asks you to log in, tap{" "}
-            <span className="text-foreground">⋯ → Open in browser</span> first.
+            You&apos;re in an in-app browser. If LinkedIn asks you to log in, tap{" "}
+            <span className="text-foreground">⋯, then Open in browser</span> first.
           </li>
         )}
       </ol>

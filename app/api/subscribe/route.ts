@@ -42,6 +42,7 @@ export async function POST(req: NextRequest) {
 
   // Honeypot: real users never fill this hidden field.
   if (body.company) {
+    console.warn("Signup dropped: the hidden spam-trap box was ticked.");
     return NextResponse.json({ ok: true });
   }
 
@@ -109,20 +110,28 @@ export async function POST(req: NextRequest) {
     }
 
     const data = await upstream.json();
-
-    // Apps Script's own try/catch can return { success: false, error }
-    // with an HTTP 200 — treat that as a real failure, not a success, so
-    // the frontend doesn't tell the user it worked when nothing was
-    // actually written to the sheet.
-    if (data?.success === false) {
-      throw new Error(data.error || "Apps Script reported failure");
+    if (process.env.NODE_ENV === "development") {
+      console.log("Apps Script replied to signup:", JSON.stringify(data).slice(0, 500));
     }
 
-    return NextResponse.json(data);
+    // Apps Script answers HTTP 200 even when it fails, as { ok: false, error }
+    // or { success: false, error }. Only an explicit yes counts as sent, so
+    // nobody is told "on the way" when nothing was recorded.
+    if (data?.ok !== true && data?.success !== true) {
+      throw new Error(
+        `Apps Script did not confirm the signup: ${data?.error || JSON.stringify(data).slice(0, 200)}`
+      );
+    }
+
+    return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Failed to forward signup to LEADS_WEBHOOK_URL:", err);
     return NextResponse.json(
-      { error: "Something went wrong. Please try again in a moment." },
+      {
+        error: "We couldn’t send your request. Please try again in a moment.",
+        // Shown in the terminal always, and to the browser only while developing.
+        ...(process.env.NODE_ENV === "development" && { detail: String(err) }),
+      },
       { status: 502 }
     );
   }

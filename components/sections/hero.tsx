@@ -1,87 +1,48 @@
 import Image from "next/image";
+import Link from "next/link";
+import { HeroPipeline } from "@/components/hero-pipeline";
 import { buttonVariants } from "@/components/ui/button";
-import { instagramShowcase, stats } from "@/lib/site-config";
+import { instagramShowcase, krishnaBio } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-// The hero's one memorable element: the free PDFs shown as a query result.
-// Rows are real topics (from the Instagram posts) and jump to the form.
 export function Hero() {
-  const rows = instagramShowcase.posts;
-
   return (
-    <section className="relative">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-20">
-        <div className="flex flex-col gap-6">
-          <h1 className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Learn real data &amp; AI engineering from an engineer who does it
-            daily.
+    <section className="border-b bg-paper">
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-center lg:gap-14">
+        <div>
+          <h1 className="display text-[2.75rem] sm:text-6xl lg:text-[4.25rem]">
+            Learn data engineering by fixing what breaks.
           </h1>
-          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Practical, no-hype notes on SQL, Python, GCP, Kafka, Spark and
-            Databricks from Krishna Verma, Data Engineer at Lowe&apos;s India.
+          <p className="mt-5 max-w-lg text-xl leading-normal text-muted-foreground">
+            Free hand-written notes, practice on pipelines, system design, SQL and AI, and a clear
+            order to learn it all in.
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <a
-              href="#get-pdfs"
-              className={cn(
-                buttonVariants({ variant: "default", size: "lg" }),
-                "h-12 rounded-xl px-7 text-base"
-              )}
-            >
-              Get free PDFs
-            </a>
-            <p className="text-sm text-muted-foreground">
-              Free, always. No paywall on the fundamentals.
-            </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link href="/notes" className={cn(buttonVariants({ size: "lg" }))}>
+              Get free notes
+            </Link>
+            <Link href="/practice" className={cn(buttonVariants({ size: "lg", variant: "outline" }))}>
+              Start practising
+            </Link>
           </div>
-          <div className="flex items-center gap-3 border-t border-border pt-6">
+          <a href="#about" className="group mt-8 flex max-w-md items-center gap-3">
             <Image
               src="/krishna.jpg"
               alt=""
-              width={44}
-              height={44}
-              className="size-11 rounded-full border border-border object-cover object-[38%_18%]"
+              width={96}
+              height={96}
+              className="size-12 shrink-0 rounded-full object-cover object-[38%_18%]"
             />
-            <p className="text-sm leading-snug text-muted-foreground">
-              <span className="font-medium text-foreground">Krishna Verma</span>{" "}
-              is followed by {stats[3].value} on LinkedIn and{" "}
-              {instagramShowcase.followers} on Instagram.
-            </p>
-          </div>
+            <span className="leading-snug text-muted-foreground">
+              <span className="font-semibold text-foreground group-hover:text-primary">
+                By Krishna Verma, data engineer at Lowe’s India.
+              </span>{" "}
+              {krishnaBio.linkedinFollowers} follow on LinkedIn, {instagramShowcase.followers} on
+              Instagram.
+            </span>
+          </a>
         </div>
-
-        <div
-          className="overflow-hidden rounded-2xl border border-border bg-card"
-          aria-label="Free PDFs available"
-        >
-          <div className="flex items-center justify-between border-b border-border px-4 py-3 font-mono text-xs text-muted-foreground">
-            <span>select * from free_pdfs;</span>
-            <span>{rows.length} rows</span>
-          </div>
-          <ul className="divide-y divide-border">
-            {rows.map((row, i) => (
-              <li key={row.href}>
-                <a
-                  href="#get-pdfs"
-                  className={cn(
-                    "group flex items-center gap-4 border-l-2 px-4 py-4 transition-colors hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:outline-none",
-                    i === 0 ? "border-l-primary bg-accent/30" : "border-l-transparent"
-                  )}
-                >
-                  <span className="flex-1 text-base font-medium leading-snug text-foreground">
-                    {row.title}
-                  </span>
-                  <span className="shrink-0 rounded-md border border-border bg-background px-2 py-1 font-mono text-xs text-muted-foreground group-hover:border-primary/50 group-hover:text-primary">
-                    {row.tag}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="border-t border-border px-4 py-3 text-sm text-muted-foreground">
-            Pick one below and the PDF lands in your inbox.
-          </p>
-        </div>
+        <HeroPipeline />
       </div>
     </section>
   );
